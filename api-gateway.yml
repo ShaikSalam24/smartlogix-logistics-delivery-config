@@ -36,6 +36,22 @@ spring:
               uri: lb://DRIVER-SERVICE
               predicates:
                 - Path=/api/drivers/**
+          globalcors:
+            cors-configurations:
+              '[/**]':
+                allowedOrigins:
+                  - "http://localhost:5173"
+                allowedMethods:
+                  - GET
+                  - POST
+                  - PUT
+                  - PATCH
+                  - DELETE
+                  - OPTIONS
+                allowedHeaders:
+                  - "*"
+                allowCredentials: true
+                add-to-simple-url-handler-mapping: true
 
 eureka:
   client:
