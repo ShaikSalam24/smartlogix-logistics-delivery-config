@@ -8,9 +8,9 @@ spring:
 
   cloud:
     config:
-      server: 
+      server:
         git:
-          uri: file:///${user.home}/smartlogix-config-repo
+          uri: https://github.com/ShaikSalam24/smartlogix-logistics-delivery-config.git
           default-label: main
           clone-on-start: true
 
