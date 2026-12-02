@@ -45,3 +45,5 @@ services:
     base-url: http://localhost:8082
   tracking:
     base-url: http://localhost:8084
+  driver:
+    base-url: http://localhost:8085
