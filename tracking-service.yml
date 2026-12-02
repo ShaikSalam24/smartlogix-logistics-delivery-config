@@ -3,7 +3,7 @@ server:
 
 spring:
   application:
-    name: shipment-service
+    name: tracking-service
 
   datasource:
     url: jdbc:mysql://localhost:3306/smartlogix_tracking_db?createDatabaseIfNotExist=true
