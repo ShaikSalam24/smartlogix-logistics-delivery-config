@@ -38,3 +38,7 @@ management:
       show-details: always
 jwt:
   secret: ${JWT_SECRET}
+
+services:
+  shipment:
+    base-url: http://localhost:8083
