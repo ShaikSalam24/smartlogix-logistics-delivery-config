@@ -56,3 +56,6 @@ app:
 services:
   customer:
     base-url: http://customer-service
+  internal:
+    base-url: http://internal-service
+    service-token: ${INTERNAL_SERVICE_TOKEN}

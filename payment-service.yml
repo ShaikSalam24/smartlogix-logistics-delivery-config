@@ -22,3 +22,6 @@ jwt:
 razorpay:
   key-id: ${RAZORPAY_KEY_ID:}
   key-secret: ${RAZORPAY_KEY_SECRET:}
+services:
+  shipment:
+    base-url: http://localhost:8083
