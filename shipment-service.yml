@@ -47,3 +47,8 @@ services:
     base-url: http://localhost:8084
   driver:
     base-url: http://localhost:8085
+  notification:
+    base-url: http://localhost:8087
+
+internal:
+  service-token: ${INTERNAL_SERVICE_TOKEN}
