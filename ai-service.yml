@@ -1,0 +1,48 @@
+server:
+  port: 8089
+
+spring:
+  application:
+    name: ai-service
+  datasource:
+    url: ${AI_DB_URL:jdbc:mysql://localhost:3306/smartlogix_ai_db?createDatabaseIfNotExist=true}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  ai:
+    model:
+      chat: google-genai
+    google:
+      genai:
+        api-key: ${GEMINI_API_KEY:}
+        chat:
+          model: ${GEMINI_MODEL:gemini-2.5-flash}
+          temperature: 0.2
+          max-output-tokens: 1000
+
+jwt:
+  secret: ${JWT_SECRET}
+
+smartlogix:
+  business-api-base-url: ${BUSINESS_API_BASE_URL:http://localhost:8080}
+  frontend-origin: ${FRONTEND_ORIGIN:http://localhost:5173}
+  ai:
+    rate-limit-per-minute: ${AI_CHAT_RATE_LIMIT_PER_MINUTE:20}
+    timeout-seconds: ${AI_CHAT_TIMEOUT_SECONDS:30}
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka/}
+  instance:
+    prefer-ip-address: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

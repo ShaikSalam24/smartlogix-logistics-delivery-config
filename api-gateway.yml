@@ -48,6 +48,16 @@ spring:
               predicates:
                 - Path=/api/notifications/**
 
+            - id: ai-service
+              uri: lb://AI-SERVICE
+              predicates:
+                - Path=/api/ai/**
+
+            - id: ai-service-websocket
+              uri: lb:ws://AI-SERVICE
+              predicates:
+                - Path=/ws/**
+
           # Global CORS configuration
           globalcors:
             add-to-simple-url-handler-mapping: true
@@ -55,6 +65,8 @@ spring:
               '[/**]':
                 allowedOrigins:
                   - "http://localhost:5173"
+                  - "http://127.0.0.1:5173"
+                  - "http://[::1]:5173"
                 allowedMethods:
                   - GET
                   - POST
